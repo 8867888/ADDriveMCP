@@ -1,0 +1,31 @@
+# Card key / secrets (never commit)
+core/config.txt
+config.txt
+.env
+.env.*
+!.env.example
+
+# Driver binary core/ADOIOx64.dll IS tracked in this repository
+# (vendor proprietary component, card key still required separately).
+
+# Archives
+*.zip
+
+# Persisted memory snapshots (local runtime data)
+.snapshots/
+
+# Python
+__pycache__/
+*.egg-info/
+build/
+dist/
+*.py[cod]
+.venv/
+venv/
+
+# Editors / artifacts
+.vscode/
+.idea/
+dumps/
+*.log
+*.tmp

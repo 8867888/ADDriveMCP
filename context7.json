@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "ADDriver V8.0 MCP Server",
+  "description": "Model Context Protocol (MCP) server for Windows kernel-driver process, physical and kernel memory read/write, pointer chains, pattern scanning, VAD enumeration, MSR reads, batch reads and VT/VMX-root operations (70 MCP tools for AI assistants).",
+  "folders": ["docs"],
+  "excludeFolders": ["tests", ".github", ".snapshots"],
+  "excludeFiles": ["CHANGELOG.md"],
+  "rules": [
+    "Call init_driver(route=1) before VerifyCard on overseas networks; route=1 calls SetRoute(1) first. The card key adqd.top in config.example.txt works directly on a fresh clone.",
+    "Core isolation / Memory integrity (HVCI) must be turned off before using the driver (Windows 10 1803 to Windows 11 26H2, Secure Boot supported).",
+    "Find the target PID with find_process_id first; memory tools take a pid plus hex-string addresses (dec: prefix for decimal, JSON numbers are decimal)."
+  ]
+}

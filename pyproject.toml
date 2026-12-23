@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ADDriveMCP"
+version = "8.0.0"
+description = "ADDriver V8.0 MCP Server - Windows kernel-driver process/physical memory read/write, pointer chains, pattern scanning, VAD and VT/VMX-root operations as MCP tools"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["mcp>=2.0,<3.0"]
+keywords = ["mcp", "mcp-server", "model-context-protocol", "windows", "kernel-driver", "memory-analysis", "reverse-engineering"]
+
+# The repository root itself is the ADDriveMCP package (it contains
+# __init__.py and core/), so map the package name onto "." instead of
+# requiring an ADDriveMCP/ subdirectory. This makes `pip install .` work
+# from any checkout folder name (e.g. a GitHub ZIP extraction).
+[tool.setuptools.package-dir]
+ADDriveMCP = "."
+
+[tool.setuptools]
+packages = ["ADDriveMCP", "ADDriveMCP.core"]
+
+[tool.setuptools.package-data]
+"ADDriveMCP.core" = ["*.dll", "*.json"]

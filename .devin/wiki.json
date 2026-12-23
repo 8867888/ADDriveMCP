@@ -1,0 +1,26 @@
+{
+  "repo_notes": [
+    {
+      "content": "Public API: the 70 MCP tools registered in core/server.py (modules tools_memory, tools_diagnostics, tools_scan, tools_vad, tools_snapshot, tools_vt, tools_process_query, tools_kernel), the ctypes bindings in core/driver.py, and the ADOIO wrapper class in core/adoio.py. Files core/tools_process.py, core/tools_network.py, core/tools_input.py and core/tools_screen.py are implemented but intentionally NOT registered as MCP tools and must not be documented as public tool API."
+    },
+    {
+      "content": "The Python wrapper code is MIT licensed. core/ADOIOx64.dll is proprietary vendor software included for use with this wrapper; activation requires a card key (adqd.top in core/config.example.txt works directly). Overseas verification requires route=1 (SetRoute(1) before VerifyCard). Core isolation (HVCI) must be off; Secure Boot is supported."
+    }
+  ],
+  "pages": [
+    {
+      "title": "Getting started",
+      "purpose": "Install the package, configure an MCP client, initialize the driver, and make the first memory reads"
+    },
+    {
+      "title": "Tools reference",
+      "purpose": "Every MCP tool category with runnable examples, from process lookup to VT/VMX-root operations",
+      "parent": "Getting started"
+    },
+    {
+      "title": "Configuration",
+      "purpose": "Card key and overseas route, DLL fingerprint verification, HTTP transport, snapshot persistence, and system requirements",
+      "parent": "Getting started"
+    }
+  ]
+}

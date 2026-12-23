@@ -1,0 +1,30 @@
+# ADDriveMCP (ADDriver V8.0 MCP Server)
+
+> A Python Model Context Protocol (MCP) server that exposes Windows kernel-driver memory operations to AI assistants (Claude Code, Cursor, OpenCode, and other MCP clients) as 70 MCP tools: process/physical/kernel memory read/write, pointer chains, pattern scanning, VAD enumeration, MSR reads, batch reads, snapshots and VT/VMX-root access. Vendor driver DLL included; card key `adqd.top` works directly.
+
+## Docs
+
+- [Quickstart](docs/quickstart.md): install, configure an MCP client, first calls
+- [Tools reference](docs/tools.md): every tool category with runnable examples
+- [Configuration](docs/configuration.md): card key, overseas route, HTTP transport, snapshots, requirements
+- [AGENTS.md](AGENTS.md): project boundaries, commands and rules for coding agents
+- [English README](README.en.md) · [中文说明](README.md)
+
+## Repository
+
+- https://github.com/8867888/addriver-mcp-server
+
+## Key facts
+
+- Transport: stdio by default; optional Streamable HTTP / SSE via `ADDRIVE_MCP_TRANSPORT` (default `127.0.0.1:34567`, no auth).
+- Requirements: Windows 10 1803 to Windows 11 26H2 (x64), Python 3.10+, `mcp>=2.0,<3.0`. Secure Boot supported; core isolation / Memory integrity (HVCI) must be off.
+- Driver DLL: `core/ADOIOx64.dll`, 3986432 bytes, SHA256 `D390E26A426472ADFC8CCFDEC25242E2877ABE2470C33CB30C5C61195196B194`.
+- Card key: `adqd.top` (already in `core/config.example.txt`; initialization falls back to the template on fresh clones). Overseas: `init_driver(route=1)` calls `SetRoute(1)` before `VerifyCard`.
+- 70 tools; the 4 files `tools_process.py`, `tools_network.py`, `tools_input.py`, `tools_screen.py` are NOT registered as MCP tools.
+- License: MIT for the Python wrapper code; the driver DLL is proprietary vendor software not covered by MIT.
+
+## Examples
+
+- [Quickstart + first calls](docs/quickstart.md)
+- [Memory read / pointer chain / pattern scan](docs/tools.md)
+- [Kernel and MSR reads](docs/tools.md)
